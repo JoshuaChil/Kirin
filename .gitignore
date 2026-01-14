@@ -1,0 +1,14 @@
+# Secrets (CRITICAL)
+.env
+*.local
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+release/
+
+# OS/IDE junk
+.DS_Store
+.vscode/
