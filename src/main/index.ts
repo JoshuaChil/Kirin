@@ -84,6 +84,27 @@ export function setupIPCHandlers() {
     return result
   })
 
+  ipcMain.on('STREAM_ANALYZE', async (event, image, prompt) => {
+    try {
+      console.log("Starting stream for prompt:", prompt);
+      
+      // We call our new generator function
+      const stream = aiProvider.streamAnalyzeScreen(image, prompt);
+
+      for await (const chunk of stream) {
+        // We "Push" each chunk to the renderer using event.sender.send
+        event.sender.send('AI_CHUNK', chunk);
+      }
+
+      // Tell the UI we are finished
+      event.sender.send('AI_STREAM_END');
+      
+    } catch (error) {
+      console.error("Streaming error:", error);
+      event.sender.send('AI_ERROR', "Failed to stream response");
+    }
+  });
+
 }
 
 app.whenReady().then(() => {

@@ -19,6 +19,27 @@ export class GeminiAIProvider implements AIProvider {
       this.genAI = new GoogleGenerativeAI(apiKey);
   }
 
+  async *streamAnalyzeScreen(image: string, prompt: string) {
+    const model = this.genAI.getGenerativeModel({ model: "gemini-2.5-flash" , 
+      systemInstruction: SYSTEM_PROMPT});
+
+    const imagePart = {
+      inlineData: {
+        data: image.split(',')[1],
+        mimeType: "image/png"
+      }
+    };
+
+    const result = await model.generateContentStream([prompt, imagePart]);
+
+    for await (const chunk of result.stream) {
+      const chunkText = chunk.text();
+      if (chunkText) {
+        yield chunkText; 
+      }
+    }
+  }
+
   async analyzeScreen(image: string, prompt: string): Promise<AIResponse> {
     try {
       const model = this.genAI.getGenerativeModel(

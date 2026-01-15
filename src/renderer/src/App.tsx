@@ -43,6 +43,25 @@ function App(): React.JSX.Element {
     }
   }
 
+  const handleStreamAnalyze = () => {
+    setAiResponse(""); 
+    setStatus('Thinking...');
+    setViewMode('chat')
+
+    const unsubscribe = window.api.onAiToken((token: string) => {
+      setAiResponse((prev) => prev + token);
+    });
+    window.api.onStreamEnd(() => {
+      unsubscribe(); 
+      setStatus('Ready');
+      console.log("Stream Complete!");
+    });
+
+    window.api.startStream(img, prompt);
+  };
+
+
+
 
   return (
     <div className={`bg-zinc-900 border border-zinc-700 rounded-2xl flex flex-col p-6 text-white shadow-2xl drag overflow-hidden transition-all duration-500 ${viewMode === 'chat' ? 'w-[450px] h-[550px]' : 'w-[350px] h-[450px]'}`}>
@@ -88,7 +107,7 @@ function App(): React.JSX.Element {
                 className="flex-1 bg-black border border-zinc-700 rounded-md p-2 text-xs outline-none focus:border-pink-400 transition-colors"
               />
               <button 
-                onClick={handleAnalyze}
+                onClick={handleStreamAnalyze}
                 className="bg-pink-600 px-4 rounded-md hover:bg-pink-500 transition-colors text-xs font-bold"
               >
                 Send
