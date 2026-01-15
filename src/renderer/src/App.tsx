@@ -16,6 +16,33 @@ function App(): React.JSX.Element {
     setStatus('Screen Captured')
   }
 
+    const handleQuestion = async (): Promise<void> => {
+    if (!img) {
+      setStatus('Need image!')
+      return
+    }
+    
+    setStatus('Thinking...')
+    setViewMode('chat') 
+    
+    try {
+      const gen_question = "Explain how to solve the problem on screen. Attempt to be both detailed about the fundamentals, but also concise (don't go past 20-30 sentences unless necessary)."
+      const response = await window.api.analyzeScreen(img, gen_question)
+      
+      if (response.success) {
+        setAiResponse(response.text)
+        setStatus('Ready')
+      } else {
+        setAiResponse(`Error: ${response.error || 'Unknown error'}`)
+        setStatus('Error')
+      }
+    } catch (error: any) {
+      setAiResponse("Failed to reach Gemini.")
+      setStatus('Error')
+      console.error("LOG 5: UI Caught Exception:", error.message);
+    }
+  }
+
   const handleAnalyze = async (): Promise<void> => {
     if (!img || !prompt) {
       setStatus('Need image + prompt!')
@@ -60,6 +87,40 @@ function App(): React.JSX.Element {
     window.api.startStream(img, prompt);
   };
 
+    const handleStreamQuestion = () => {
+    setAiResponse(""); 
+    setStatus('Thinking...');
+    setViewMode('chat')
+
+    const unsubscribe = window.api.onAiToken((token: string) => {
+      setAiResponse((prev) => prev + token);
+    });
+    window.api.onStreamEnd(() => {
+      unsubscribe(); 
+      setStatus('Ready');
+      console.log("Stream Complete!");
+    });
+    const question = "Explain how to solve the problem on screen. Attempt to be both detailed about the fundamentals, but also concise (don't go past 20-30 sentences unless necessary).";
+    window.api.startStream(img, question);
+  };
+
+  const handleStreamCode = () => {
+    setAiResponse(""); 
+    setStatus('Thinking...');
+    setViewMode('chat')
+
+    const unsubscribe = window.api.onAiToken((token: string) => {
+      setAiResponse((prev) => prev + token);
+    });
+    window.api.onStreamEnd(() => {
+      unsubscribe(); 
+      setStatus('Ready');
+      console.log("Stream Complete!");
+    });
+    const question = "Teach me the code implementation of this problem (Python). Still, teach me the solving model as well.";
+    window.api.startStream(img, question);
+  };
+
 
 
 
@@ -98,12 +159,25 @@ function App(): React.JSX.Element {
             >
               Take Screenshot
             </button>
+            <button 
+              onClick={handleStreamQuestion}
+              className="bg-purple-700 hover:bg-purple-500 py-2 rounded-lg font-medium transition-colors text-sm"
+            >
+              Analyze Question
+            </button>
+
+                        <button 
+              onClick={handleStreamCode}
+              className="bg-gray-800 hover:bg-purple-500 py-2 rounded-lg font-medium transition-colors text-sm"
+            >
+              Code Implementation
+            </button>
             
             <div className="flex gap-2">
                <input 
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder="Ask Gemini about this screen..." 
+                placeholder="Ask Kirin about this screen..." 
                 className="flex-1 bg-black border border-zinc-700 rounded-md p-2 text-xs outline-none focus:border-pink-400 transition-colors"
               />
               <button 
