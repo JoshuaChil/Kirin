@@ -4,6 +4,10 @@
 
 Kirin is a lightweight, frameless, and transparent AI assistant designed to live on top of your desktop workflow. I ventured to create this tool after receiving an awesome 2-in-1 laptop from Intel Corporation! The tablet capabilities has led me to start taking digital notes as I enter my final high school semester. Using Kirin, I can quickly gain OCR + AI insight while tackling problems like LeetCode, or mastering Data Structures & Algorithms. Kirin allows me to capture screen context and get instant, streaming AI insights without switching windows.
 
+**Demo**
+![kirin_gif](https://github.com/user-attachments/assets/acfc98ef-9c17-4b0b-acb1-27f136b6857a)
+
+
 ---
 
 ## Key Features
