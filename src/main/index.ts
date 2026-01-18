@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut,  ipcMain, desktopCapturer } from 'electron'
+import { app, BrowserWindow, globalShortcut,  ipcMain, desktopCapturer, screen } from 'electron'
 import { join } from 'path'
 import { existsSync } from 'fs'
 import { IPC_CHANNELS } from '../shared/contract'
@@ -24,9 +24,9 @@ const aiProvider = new GeminiAIProvider(apiKey);
 console.log("API KEY CHECK:", (import.meta.env as any)['MAIN_VITE_GEMINI_API_KEY'] ? "Key Found" : "Key MISSING");
 
 function createWindow(): void {
-  mainWindow = new BrowserWindow({
-    width: 450,
-    height: 550,
+  mainWindow = new BrowserWindow({ 
+    width: 560,
+    height: 620,
     show: false,
     autoHideMenuBar: true,
     hasShadow: false,
@@ -34,7 +34,6 @@ function createWindow(): void {
     frame: false,       
     transparent: true,   
     alwaysOnTop: true,   
-    // Window/taskbar/tab icon (use platform-specific or fallback)
     icon: iconPath,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -42,7 +41,7 @@ function createWindow(): void {
     }
   })
 
-  // Load renderer: dev server URL when available, otherwise load built index.html
+
   const devUrl = process.env.ELECTRON_VITE_DEV_SERVER_URL || process.env.ELECTRON_RENDERER_URL
   if (devUrl) {
     mainWindow.loadURL(devUrl)
@@ -57,7 +56,35 @@ function createWindow(): void {
 
 
 export function setupIPCHandlers() {
-  
+  ipcMain.on('SET_WINDOW_SIZE', (event, { width, height }) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (win) {
+      // Set the content size (excludes window chrome) so the renderer content
+      // matches the requested dimensions exactly.
+      win.setContentSize(width, height, true);
+
+      // Ensure the window remains within the display work area (taskbar may
+      // change the workArea when collapsed/expanded). If the window would
+      // extend past the work area, move it up so content stays clickable.
+      try {
+        const display = screen.getDisplayMatching(win.getBounds());
+        const workArea = display.workArea; // { x, y, width, height }
+        const newBounds = win.getBounds();
+        let newX = newBounds.x;
+        let newY = newBounds.y;
+
+        const bottom = newY + newBounds.height;
+        const workBottom = workArea.y + workArea.height;
+        if (bottom > workBottom) {
+          newY = Math.max(workArea.y, workBottom - newBounds.height);
+          win.setPosition(newX, newY, true);
+        }
+      } catch (err) {
+        console.warn('Failed to clamp window to work area:', err);
+      }
+    }
+  });
+  ipcMain.handle(IPC_CHANNELS.SETWINDOW, () => {})
   ipcMain.handle(IPC_CHANNELS.CAPTURE_SCREEN, async () => {
     const win = BrowserWindow.getFocusedWindow();
     if (!win) return null;
@@ -88,15 +115,13 @@ export function setupIPCHandlers() {
     try {
       console.log("Starting stream for prompt:", prompt);
       
-      // We call our new generator function
+
       const stream = aiProvider.streamAnalyzeScreen(image, prompt);
 
       for await (const chunk of stream) {
-        // We "Push" each chunk to the renderer using event.sender.send
         event.sender.send('AI_CHUNK', chunk);
       }
 
-      // Tell the UI we are finished
       event.sender.send('AI_STREAM_END');
       
     } catch (error) {

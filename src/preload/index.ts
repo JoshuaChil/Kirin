@@ -13,5 +13,8 @@ contextBridge.exposeInMainWorld('api', {
     return () => ipcRenderer.removeListener('AI_CHUNK', subscription);
   },
   onStreamEnd: (callback: () => void) => 
-    ipcRenderer.once('AI_STREAM_END', callback)
+    ipcRenderer.once('AI_STREAM_END', callback),
+  setWindowSize: (width: number, height: number) => 
+    ipcRenderer.send('SET_WINDOW_SIZE', { width, height })
+
 })

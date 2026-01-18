@@ -23,7 +23,7 @@ Interaction style:
 
 You are proactive but not intrusive.
 `;
-
+ 
 
 export class GeminiAIProvider implements AIProvider {
   
@@ -34,9 +34,8 @@ export class GeminiAIProvider implements AIProvider {
   }
 
   async *streamAnalyzeScreen(image: string, prompt: string) {
-    const model = this.genAI.getGenerativeModel({ model: "gemini-2.5-flash" , 
+    const model = this.genAI.getGenerativeModel({ model: "gemini-2.5-flash", 
       systemInstruction: SYSTEM_PROMPT});
-
     const imagePart = {
       inlineData: {
         data: image.split(',')[1],
