@@ -13,3 +13,5 @@ release/
 .DS_Store
 .vscode/build/
 .out/
+out/
+build/
