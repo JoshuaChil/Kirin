@@ -1,5 +1,3 @@
----
-
 # Kirin AI 
 
 **Transparent Desktop Intelligence Overlay**
