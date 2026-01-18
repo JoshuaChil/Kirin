@@ -84,7 +84,7 @@ npm run dev
 
 ## Learning Notes (Project Background)
 
-I pursued this project primarily to explore **IPC (Inter-Process Communication)** patterns in Electron. It implements:
+I pursued this project primarily to explore IPC (Inter-Process Communication) patterns in Electron. It implements:
 
 * **Async Generators** for streaming AI data.
 * **Functional State Updates** in React to handle high-frequency token arrival.
