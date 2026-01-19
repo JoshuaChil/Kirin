@@ -1,0 +1,55 @@
+ //   const handleQuestion = async (): Promise<void> => {
+  //   if (!img) {
+  //     setStatus('Need image!')
+  //     return
+  //   }
+    
+  //   setStatus('Thinking...')
+  //   setViewMode('chat') 
+    
+  //   try {
+  //     const gen_question = 
+  //     const response = await window.api.analyzeScreen(img, gen_question)
+      
+  //     if (response.success) {
+  //       setAiResponse(response.text)
+  //       setStatus('Ready')
+  //     } else {
+  //       setAiResponse(`Error: ${response.error || 'Unknown error'}`)
+  //       setStatus('Error')
+  //     }
+  //   } catch (error: any) {
+  //     setAiResponse("Failed to reach Gemini.")
+  //     setStatus('Error')
+  //     console.error("LOG 5: UI Caught Exception:", error.message);
+  //   }
+  // }
+
+  // const handleAnalyze = async (): Promise<void> => {
+  //   if (!img || !prompt) {
+  //     setStatus('Need image + prompt!')
+  //     return
+  //   }
+    
+  //   setStatus('Thinking...')
+  //   setViewMode('chat') 
+    
+  //   try {
+
+  //     const response = await window.api.analyzeScreen(img, prompt)
+      
+  //     if (response.success) {
+  //       setAiResponse(response.text)
+  //       setStatus('Ready')
+  //     } else {
+  //       setAiResponse(`Error: ${response.error || 'Unknown error'}`)
+  //       setStatus('Error')
+  //     }
+  //   } catch (error: any) {
+  //     setAiResponse("Failed to reach Gemini.")
+  //     setStatus('Error')
+  //     console.error("LOG 5: UI Caught Exception:", error.message);
+  //   }
+  // }
+
+  

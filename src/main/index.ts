@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut,  ipcMain, desktopCapturer, screen } from 'electron'
+import { app, BrowserWindow, globalShortcut,  ipcMain, desktopCapturer, screen, shell, clipboard, nativeImage } from 'electron'
 import { join } from 'path'
 import { existsSync } from 'fs'
 import { IPC_CHANNELS } from '../shared/contract'
@@ -88,20 +88,40 @@ export function setupIPCHandlers() {
   ipcMain.handle(IPC_CHANNELS.CAPTURE_SCREEN, async () => {
     const win = BrowserWindow.getFocusedWindow();
     if (!win) return null;
-
     win.hide();
-    await new Promise(resolve => setTimeout(resolve, 100));
+
+    try {
+
+      if (process.platform === 'win32') {
+
+        try { clipboard.clear(); } catch (e) { }
 
 
-    const sources = await desktopCapturer.getSources({
-      types: ['screen'],
-      thumbnailSize: { width: 1280, height: 720 }
-    })
-    
-    if (sources.length === 0) throw new Error("No screens found")
-    
-    win.show();
-    return sources[0].thumbnail.toDataURL()
+        try { await shell.openExternal('ms-screenclip:'); } catch (e) { }
+
+        const start = Date.now();
+        const timeout = 20000;
+        let img = nativeImage.createEmpty();
+        while (Date.now() - start < timeout) {
+          await new Promise(r => setTimeout(r, 300));
+          try { img = clipboard.readImage(); } catch (e) { img = nativeImage.createEmpty(); }
+          if (!img.isEmpty()) {
+            win.show();
+            return img.toDataURL();
+          }
+        }
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 100));
+      const sources = await desktopCapturer.getSources({
+        types: ['screen'],
+        thumbnailSize: { width: 1280, height: 720 }
+      });
+      if (sources.length === 0) throw new Error("No screens found");
+      return sources[0].thumbnail.toDataURL();
+    } finally {
+      try { win.show(); } catch (e) {}
+    }
   })
 
   ipcMain.handle(IPC_CHANNELS.ANALYZE_SCREEN, async (_event, image, prompt) => {
@@ -153,12 +173,10 @@ app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow()
 })
 
-// Quit when all windows are closed, except on macOS
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit()
 })
 
-// CLEANUP: Always unregister shortcuts when quitting to avoid OS bugs
 app.on('will-quit', () => {
   globalShortcut.unregisterAll()
 })
