@@ -2,7 +2,7 @@
 
 **Transparent Desktop Intelligence Overlay**
 
-Kirin is a lightweight, frameless, and transparent AI assistant designed to live on top of your desktop workflow. I ventured to create this tool after receiving an awesome 2-in-1 laptop from Intel Corporation! The tablet capabilities has led me to start taking digital notes as I enter my final high school semester. Using Kirin, I can quickly gain OCR + AI insight while tackling problems like LeetCode, or mastering Data Structures & Algorithms. Kirin allows me to capture screen context and get instant, streaming AI insights without switching windows.
+Kirin is a transparent AI assistant designed to live on top of a desktop workflow. I quickly built the project after receiving an awesome 2-in-1 laptop as a gift from Intel Corporation! The tablet capabilities have led me to start taking digital notes. Using Kirin, I can quickly gain OCR + AI insight while studying problems (I've been using it a bit for LeetCode study flows).
 
 **Demo**
 ![kirin_gif](https://github.com/user-attachments/assets/acfc98ef-9c17-4b0b-acb1-27f136b6857a)
@@ -12,11 +12,11 @@ Kirin is a lightweight, frameless, and transparent AI assistant designed to live
 
 ## Key Features
 
-* **Transparent Overlay:** A seamless UI that stays "Always on Top" but never blocks your view.
-* **Context-Aware OCR:** Instantly capture any part of your screen (code, math problems, diagrams) and send it to the AI.
-* **Real-Time Streaming:** Leveraging token streaming for reduced latency responses.
+* **Transparent Overlay:** A UI that stays "Always on Top" but never blocks your view.
+* **Context-Aware OCR:** Capture any part of your screen (code, math problems, diagrams) and send it to the AI.
+* **Real-Time Streaming:** Token streaming for reduced latency responses.
 * **Dynamic Resizing:** The window physically shrinks and expands based on use, ensuring you can click through to your desktop when the assistant is collapsed.
-* **Global Hotkey:** Summon or hide Kirin instantly with `Ctrl + Space`.
+* **Global Hotkey:** Spawn or hide Kirin instantly with `Ctrl + Space`.
 
 ---
 
@@ -64,8 +64,8 @@ npm run dev
 
 ## Usage
 
-1. **Summon Kirin:** Press `Ctrl + Space` at any time to toggle the assistant's visibility.
-2. **Capture Context:** Click **Take Screenshot**. Kirin will automatically hide itself, snap the screen, and reappear.
+1. **Make Kirin Appear:** Press `Ctrl + Space` at any time to toggle the assistant's visibility.
+2. **Capture Context:** Click **Take Screenshot**. Kirin will automatically hide itself, snap the screen, and reappear (Windows Snipping Tool).
 3. **Ask & Analyze:** * Type a custom prompt or use the **Quick Actions**.
 * **Analyze Question:** Deep-dive into the fundamentals of the problem on screen.
 * **Code Implementation:** Get a clean Python implementation and logic breakdown (for code problems).
